@@ -1,7 +1,10 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <HelloWorld />
+    <router-view />
+    <ToastNotifications />
+    <ConfirmationModal />
 </template>
+
+<script setup>
+import ToastNotifications from "./components/ToastNotifications.vue";
+import ConfirmationModal from "./components/ConfirmationModal.vue";
+</script>

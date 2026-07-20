@@ -1,45 +1,33 @@
-from flask import Blueprint, request, jsonify
-from config.database import db
+from flask import Blueprint, jsonify
 from models.komentar import Komentar
-from datetime import datetime
 
-komentar = Blueprint('komentar', __name__)
+komentar = Blueprint("komentar", __name__)
 
-# POST KOMENTAR
-@komentar.route('/komentar', methods=['POST'])
-def tambah_komentar():
+@komentar.route("/history", methods=["GET"])
+def history():
 
-    data = request.get_json()
+    data = Komentar.query.order_by(
+        Komentar.id_komentar.desc()
+    ).all()
 
-    komentar_baru = Komentar(
-        id_user=data['id_user'],
-        isi_komentar=data['isi_komentar'],
-        tanggal_input=datetime.now()
-    )
+    hasil=[]
 
-    db.session.add(komentar_baru)
-    db.session.commit()
+    for item in data:
 
-    return jsonify({
-        "status": "success",
-        "message": "Komentar berhasil ditambahkan"
-    })
-
-
-# GET KOMENTAR
-@komentar.route('/komentar', methods=['GET'])
-def get_komentar():
-
-    komentar_list = Komentar.query.all()
-
-    hasil = []
-
-    for k in komentar_list:
         hasil.append({
-            "id_komentar": k.id_komentar,
-            "id_user": k.id_user,
-            "isi_komentar": k.isi_komentar,
-            "tanggal_input": str(k.tanggal_input)
+
+            "id":item.id_komentar,
+
+            "komentar":item.isi_komentar,
+
+            "hasil":item.hasil_prediksi,
+
+            "kategori":"Judi Online" if item.hasil_prediksi==1 else "Non Judi",
+
+            "tanggal":item.tanggal_input.strftime("%d-%m-%Y %H:%M")
+            if item.tanggal_input
+            else "-"
+
         })
 
     return jsonify(hasil)

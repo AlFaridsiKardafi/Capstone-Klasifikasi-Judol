@@ -24,3 +24,7 @@ frontend/dist/
 .env
 
 /venv/
+
+# ML Models
+backend/ml/
+*.pkl
